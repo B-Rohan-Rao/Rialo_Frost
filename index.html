@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rialo Extension - Documentation Hub</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      line-height: 1.6;
+      color: #000;
+      background: #f5f5f5;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    header {
+      background: #000;
+      color: #fff;
+      padding: 40px 20px;
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    header h1 {
+      font-size: 2.5em;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      font-size: 1.2em;
+      opacity: 0.9;
+    }
+
+    .status {
+      display: inline-block;
+      background: #22c55e;
+      color: white;
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-size: 0.9em;
+      margin-top: 10px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+
+    .card {
+      background: white;
+      border: 2px solid #000;
+      border-radius: 10px;
+      padding: 25px;
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+
+    .card h2 {
+      color: #000;
+      margin-bottom: 15px;
+      font-size: 1.5em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card p {
+      color: #666;
+      margin-bottom: 15px;
+    }
+
+    .card ul {
+      list-style: none;
+      margin-bottom: 15px;
+    }
+
+    .card ul li {
+      padding: 5px 0;
+      color: #444;
+    }
+
+    .card ul li:before {
+      content: "✓ ";
+      color: #22c55e;
+      font-weight: bold;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #000;
+      color: white;
+      padding: 12px 24px;
+      text-decoration: none;
+      border-radius: 5px;
+      transition: background 0.2s;
+      font-weight: 600;
+    }
+
+    .btn:hover {
+      background: #333;
+    }
+
+    .btn-secondary {
+      background: white;
+      color: #000;
+      border: 2px solid #000;
+    }
+
+    .btn-secondary:hover {
+      background: #f5f5f5;
+    }
+
+    .highlight {
+      background: #fff3cd;
+      border-left: 4px solid #ffc107;
+      padding: 20px;
+      margin: 20px 0;
+      border-radius: 5px;
+    }
+
+    .highlight h3 {
+      margin-bottom: 10px;
+      color: #000;
+    }
+
+    .steps {
+      background: white;
+      border: 2px solid #000;
+      border-radius: 10px;
+      padding: 30px;
+      margin-bottom: 40px;
+    }
+
+    .steps h2 {
+      margin-bottom: 20px;
+      font-size: 2em;
+    }
+
+    .step {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 25px;
+      align-items: start;
+    }
+
+    .step-number {
+      background: #000;
+      color: white;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 1.2em;
+      flex-shrink: 0;
+    }
+
+    .step-content h3 {
+      margin-bottom: 5px;
+    }
+
+    .step-content p {
+      color: #666;
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      background: #000;
+      color: white;
+      margin-top: 60px;
+    }
+
+    .icon {
+      font-size: 1.5em;
+    }
+
+    .checklist {
+      background: #f8f9fa;
+      padding: 20px;
+      border-radius: 5px;
+      margin: 20px 0;
+    }
+
+    .checklist h3 {
+      margin-bottom: 15px;
+    }
+
+    .checklist label {
+      display: block;
+      padding: 8px;
+      cursor: pointer;
+    }
+
+    .checklist input[type="checkbox"] {
+      margin-right: 10px;
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🚀 Rialo Browser Extension</h1>
+    <p>Complete Documentation & Resources</p>
+    <span class="status">✅ Ready to Use</span>
+  </header>
+
+  <div class="container">
+    <!-- Quick Start -->
+    <div class="steps">
+      <h2>⚡ Get Started in 3 Steps</h2>
+
+      <div class="step">
+        <div class="step-number">1</div>
+        <div class="step-content">
+          <h3>Generate Icons</h3>
+          <p>Open <strong>generate-icons.html</strong> in your browser and download the 3 icon files. Place them in the <code>icons/</code> folder.</p>
+          <a href="generate-icons.html" class="btn" style="margin-top: 10px;">Open Icon Generator</a>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-number">2</div>
+        <div class="step-content">
+          <h3>Load Extension</h3>
+          <p>Open <strong>chrome://extensions/</strong> (Chrome) or <strong>about:debugging</strong> (Firefox), enable Developer mode, and load the rialo-extension folder.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-number">3</div>
+        <div class="step-content">
+          <h3>Test It!</h3>
+          <p>Click the Rialo icon in your browser toolbar, click "Connect Wallet", and test the permission flow.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Checklist -->
+    <div class="checklist">
+      <h3>📋 Setup Checklist</h3>
+      <label><input type="checkbox"> Generated 3 icon files (16px, 48px, 128px)</label>
+      <label><input type="checkbox"> Placed icons in icons/ folder</label>
+      <label><input type="checkbox"> Loaded extension in browser</label>
+      <label><input type="checkbox"> Extension icon visible in toolbar</label>
+      <label><input type="checkbox"> Tested "Connect Wallet" button</label>
+      <label><input type="checkbox"> Tested permission popup</label>
+      <label><input type="checkbox"> Tested "Give Access" button</label>
+      <label><input type="checkbox"> Tested "Deny Access" button</label>
+      <label><input type="checkbox"> Verified connected state displays</label>
+      <label><input type="checkbox"> Tested disconnect functionality</label>
+    </div>
+
+    <!-- Documentation Cards -->
+    <h2 style="margin-bottom: 20px; font-size: 2em;">📚 Documentation</h2>
+
+    <div class="grid">
+      <div class="card">
+        <h2><span class="icon">⚡</span> Quick Start</h2>
+        <p>Get up and running in minutes with this concise 3-step guide.</p>
+        <ul>
+          <li>Generate icons</li>
+          <li>Load extension</li>
+          <li>Test features</li>
+        </ul>
+        <a href="QUICK_START.md" class="btn">Read Guide</a>
+      </div>
+
+      <div class="card">
+        <h2><span class="icon">📦</span> Installation</h2>
+        <p>Detailed installation guide with troubleshooting and browser-specific instructions.</p>
+        <ul>
+          <li>Step-by-step setup</li>
+          <li>Multiple browsers</li>
+          <li>Common issues</li>
+        </ul>
+        <a href="INSTALLATION.md" class="btn">Read Guide</a>
+      </div>
+
+      <div class="card">
+        <h2><span class="icon">📖</span> README</h2>
+        <p>Complete technical documentation covering all features and functionality.</p>
+        <ul>
+          <li>Features overview</li>
+          <li>File structure</li>
+          <li>Usage examples</li>
+        </ul>
+        <a href="README.md" class="btn">Read Guide</a>
+      </div>
+
+      <div class="card">
+        <h2><span class="icon">🎨</span> Design Reference</h2>
+        <p>Visual design guide with colors, typography, and UI component specifications.</p>
+        <ul>
+          <li>Color palette</li>
+          <li>UI components</li>
+          <li>Design principles</li>
+        </ul>
+        <a href="DESIGN.md" class="btn">Read Guide</a>
+      </div>
+
+      <div class="card">
+        <h2><span class="icon">📊</span> Project Summary</h2>
+        <p>Complete overview of what was created and how to use it.</p>
+        <ul>
+          <li>All features listed</li>
+          <li>Specifications met</li>
+          <li>Next steps</li>
+        </ul>
+        <a href="PROJECT_SUMMARY.md" class="btn">Read Guide</a>
+      </div>
+
+      <div class="card">
+        <h2><span class="icon">🎯</span> Extension Concepts</h2>
+        <p>Learn browser extension fundamentals and Frost integration (in parent folder).</p>
+        <ul>
+          <li>Extension basics</li>
+          <li>Frost hooks</li>
+          <li>Best practices</li>
+        </ul>
+        <a href="../BROWSER_EXTENSION_GUIDE.md" class="btn">Read Guide</a>
+      </div>
+    </div>
+
+    <!-- Features Highlight -->
+    <div class="highlight">
+      <h3>✨ What Makes This Special</h3>
+      <p><strong>Manifest V3:</strong> Latest browser extension standard<br>
+      <strong>Standalone:</strong> No dependencies on parent folder<br>
+      <strong>No Build Required:</strong> Direct HTML/JS/CSS files<br>
+      <strong>Tailwind CSS:</strong> Modern, responsive design via CDN<br>
+      <strong>Black & White Theme:</strong> Clean, professional aesthetic<br>
+      <strong>Complete Documentation:</strong> Everything you need to know</p>
+    </div>
+
+    <!-- Tools -->
+    <h2 style="margin-bottom: 20px; font-size: 2em;">🛠️ Tools & Resources</h2>
+
+    <div class="grid">
+      <div class="card">
+        <h2><span class="icon">🎨</span> Icon Generator</h2>
+        <p>Generate all required icon sizes (16, 48, 128 px) with one click.</p>
+        <a href="generate-icons.html" class="btn">Open Tool</a>
+      </div>
+
+      <div class="card">
+        <h2><span class="icon">📝</span> Manifest File</h2>
+        <p>View and edit the extension configuration (Manifest V3).</p>
+        <a href="manifest.json" class="btn-secondary btn">View File</a>
+      </div>
+
+      <div class="card">
+        <h2><span class="icon">🖼️</span> Main Popup</h2>
+        <p>The primary UI that appears when clicking the extension icon.</p>
+        <a href="popup.html" class="btn-secondary btn">View File</a>
+      </div>
+
+      <div class="card">
+        <h2><span class="icon">🔒</span> Permission Popup</h2>
+        <p>The permission request UI with Give/Deny access buttons.</p>
+        <a href="permission.html" class="btn-secondary btn">View File</a>
+      </div>
+    </div>
+
+    <!-- Browser Loading Instructions -->
+    <div class="steps">
+      <h2>🌐 Browser-Specific Instructions</h2>
+
+      <div class="step">
+        <div class="step-number">🔵</div>
+        <div class="step-content">
+          <h3>Chrome / Edge / Brave</h3>
+          <p>1. Go to <code>chrome://extensions/</code><br>
+             2. Enable "Developer mode" (top-right)<br>
+             3. Click "Load unpacked"<br>
+             4. Select the <code>rialo-extension</code> folder</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-number">🦊</div>
+        <div class="step-content">
+          <h3>Firefox</h3>
+          <p>1. Go to <code>about:debugging#/runtime/this-firefox</code><br>
+             2. Click "Load Temporary Add-on"<br>
+             3. Select <code>manifest.json</code> from the folder<br>
+             4. Note: Extension resets on browser restart</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Troubleshooting -->
+    <div class="highlight">
+      <h3>🆘 Quick Troubleshooting</h3>
+      <p><strong>Extension won't load?</strong> Make sure icons exist in icons/ folder<br>
+      <strong>Popup doesn't open?</strong> Right-click icon → "Inspect popup" to see errors<br>
+      <strong>Permission window doesn't appear?</strong> Check browser console (F12) for errors<br>
+      <strong>Need more help?</strong> See INSTALLATION.md for detailed troubleshooting</p>
+    </div>
+
+    <!-- Next Steps -->
+    <h2 style="margin-bottom: 20px; font-size: 2em;">🎯 Next Steps</h2>
+
+    <div class="grid">
+      <div class="card">
+        <h2>1️⃣ Test Current Features</h2>
+        <p>Load the extension and test all functionality:</p>
+        <ul>
+          <li>Main popup UI</li>
+          <li>Permission flow</li>
+          <li>Give/Deny access</li>
+          <li>Connected state</li>
+          <li>Disconnect</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>2️⃣ Customize Design</h2>
+        <p>Make it your own:</p>
+        <ul>
+          <li>Add custom icons</li>
+          <li>Adjust colors</li>
+          <li>Modify UI text</li>
+          <li>Update branding</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>3️⃣ Add Features</h2>
+        <p>Implement real functionality:</p>
+        <ul>
+          <li>Wallet connection</li>
+          <li>Transaction signing</li>
+          <li>Balance display</li>
+          <li>Network switching</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <h2 style="margin-bottom: 10px;">🎊 Your Extension is Ready!</h2>
+    <p style="opacity: 0.9; margin-bottom: 20px;">Version 1.0.0 | Created January 6, 2026</p>
+    <p style="font-size: 0.9em; opacity: 0.8;">Follow the Quick Start guide to load and test your extension</p>
+  </footer>
+
+  <script>
+    // Save checkbox states to localStorage
+    document.querySelectorAll('.checklist input[type="checkbox"]').forEach((checkbox, index) => {
+      const key = 'rialo-checklist-' + index;
+
+      // Load saved state
+      if (localStorage.getItem(key) === 'true') {
+        checkbox.checked = true;
+      }
+
+      // Save on change
+      checkbox.addEventListener('change', function() {
+        localStorage.setItem(key, this.checked);
+      });
+    });
+  </script>
+</body>
+</html>
+

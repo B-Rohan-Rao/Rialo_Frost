@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Generate Rialo Icons</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background: #f0f0f0;
+    }
+    .icon-preview {
+      display: inline-block;
+      margin: 20px;
+      text-align: center;
+    }
+    canvas {
+      border: 1px solid #ccc;
+      background: white;
+      margin: 10px;
+    }
+    button {
+      background: black;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      cursor: pointer;
+      border-radius: 5px;
+      margin: 5px;
+    }
+    button:hover {
+      background: #333;
+    }
+  </style>
+</head>
+<body>
+  <h1>Rialo Extension Icon Generator</h1>
+  <p>This tool generates placeholder icons based on your logo. Click download buttons to save.</p>
+
+  <div class="icon-preview">
+    <h3>16x16</h3>
+    <canvas id="icon16" width="16" height="16"></canvas>
+    <br>
+    <button onclick="downloadIcon('icon16', 16)">Download icon16.png</button>
+  </div>
+
+  <div class="icon-preview">
+    <h3>48x48</h3>
+    <canvas id="icon48" width="48" height="48"></canvas>
+    <br>
+    <button onclick="downloadIcon('icon48', 48)">Download icon48.png</button>
+  </div>
+
+  <div class="icon-preview">
+    <h3>128x128</h3>
+    <canvas id="icon128" width="128" height="128"></canvas>
+    <br>
+    <button onclick="downloadIcon('icon128', 128)">Download icon128.png</button>
+  </div>
+
+  <br><br>
+  <button onclick="downloadAll()">Download All Icons</button>
+
+  <script>
+    // Draw the Rialo logo on canvas
+    function drawRialoLogo(ctx, size) {
+      ctx.fillStyle = '#1a1a1a'; // Black background
+      ctx.fillRect(0, 0, size, size);
+
+      // Draw stylized "R" logo in white
+      ctx.fillStyle = '#FFFFFF';
+
+      const scale = size / 128; // Base scale on 128px
+
+      // Main vertical bar
+      const barWidth = 24 * scale;
+      const barHeight = 90 * scale;
+      const startX = 32 * scale;
+      const startY = 19 * scale;
+
+      // Vertical bar
+      roundRect(ctx, startX, startY, barWidth, barHeight, 12 * scale);
+
+      // Top horizontal bar
+      roundRect(ctx, startX, startY, 60 * scale, barWidth, 12 * scale);
+
+      // Middle horizontal bar
+      roundRect(ctx, startX, startY + 33 * scale, 60 * scale, barWidth, 12 * scale);
+
+      // Diagonal piece (bottom right)
+      ctx.save();
+      ctx.translate(startX + 56 * scale, startY + 57 * scale);
+      ctx.rotate(Math.PI / 6);
+      roundRect(ctx, 0, 0, 32 * scale, barWidth, 12 * scale);
+      ctx.restore();
+    }
+
+    function roundRect(ctx, x, y, width, height, radius) {
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.lineTo(x + width - radius, y);
+      ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+      ctx.lineTo(x + width, y + height - radius);
+      ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+      ctx.lineTo(x + radius, y + height);
+      ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+      ctx.lineTo(x, y + radius);
+      ctx.quadraticCurveTo(x, y, x + radius, y);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    // Generate all icons on page load
+    function generateIcons() {
+      [16, 48, 128].forEach(size => {
+        const canvas = document.getElementById('icon' + size);
+        const ctx = canvas.getContext('2d');
+        drawRialoLogo(ctx, size);
+      });
+    }
+
+    function downloadIcon(canvasId, size) {
+      const canvas = document.getElementById(canvasId);
+      const link = document.createElement('a');
+      link.download = `icon${size}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+
+    function downloadAll() {
+      [16, 48, 128].forEach(size => {
+        setTimeout(() => downloadIcon('icon' + size, size), size * 10);
+      });
+    }
+
+    // Generate icons when page loads
+    generateIcons();
+  </script>
+</body>
+</html>
+
